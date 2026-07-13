@@ -1,0 +1,4 @@
+/lunargen
+/bin/
+*.o
+*.test
