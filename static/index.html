@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LunarGen</title>
-<meta name="description" content="LunarGen builds and operates infrastructure and systems.">
+<title>LunarGen: the future is super</title>
+<meta name="description" content="LunarGen is an open source lab. We build self-hostable, privacy-first apps (super-chat, super-badger, super-atlas) with Nix, and host Qwen, GLM and DeepSeek models on hardware you control.">
+<meta name="theme-color" content="#08090a">
 <link rel="icon" href="/favicon.ico">
 <link rel="stylesheet" href="/style.css">
 <script>
@@ -18,95 +19,291 @@
   })();
 </script>
 <style>
+  main { position: relative; z-index: 1; }
+
+  .label {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .label .hash { color: var(--signal); }
+
+  /* ---------- Hero ---------- */
+
   .hero {
     position: relative;
-    z-index: 1;
-    padding: 148px 0 110px;
+    padding: 120px 0 96px;
     overflow: hidden;
   }
 
-  .hero .kicker {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 12px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-    margin-bottom: 28px;
-  }
-
-  .hero .kicker::before {
-    content: "";
-    width: 16px;
-    height: 2px;
-    background: var(--ink-dim);
-  }
+  .hero .label { margin-bottom: 36px; display: block; }
 
   .hero h1 {
-    font-size: clamp(40px, 6vw, 72px);
-    line-height: 1.06;
-    letter-spacing: -0.025em;
-    margin: 0 0 26px;
-    max-width: 780px;
-    font-weight: 600;
+    font-size: clamp(48px, 10.5vw, 148px);
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+    font-weight: 800;
+    margin: 0 0 48px;
+    text-transform: uppercase;
+  }
+
+  .hero h1 .free {
+    color: var(--signal);
+    position: relative;
+  }
+
+  .hero h1 .strike {
+    color: var(--ink-faint);
+    text-decoration: line-through;
+    text-decoration-color: var(--signal);
+    text-decoration-thickness: 0.08em;
+  }
+
+  .hero-foot {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 48px;
+    align-items: end;
   }
 
   .hero p.lede {
-    font-size: 18px;
-    line-height: 1.6;
+    font-size: clamp(18px, 1.8vw, 22px);
+    line-height: 1.5;
     color: var(--ink-dim);
-    max-width: 480px;
-    margin: 0 0 40px;
+    max-width: 620px;
+    margin: 0;
   }
+
+  .hero p.lede strong { color: var(--ink); font-weight: 600; }
+
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
 
   .btn {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 14px 26px;
-    font-size: 14px;
-    letter-spacing: 0.02em;
+    gap: 10px;
+    padding: 15px 22px;
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
     text-decoration: none;
-    border-radius: var(--radius);
     border: 1px solid var(--line-strong);
     color: var(--ink);
-    transition: background 0.15s ease, border-color 0.15s ease;
+    white-space: nowrap;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
   }
 
-  .btn:hover {
-    background: rgba(255,255,255,0.05);
+  .btn:hover { border-color: var(--ink); }
+
+  .btn.solid {
+    background: var(--signal);
+    border-color: var(--signal);
+    color: var(--signal-ink);
+    font-weight: 600;
+  }
+
+  .btn.solid:hover { background: var(--ink); border-color: var(--ink); }
+
+  .brand-mark {
+    width: 23px;
+    height: 20px;
+    display: block;
+    color: var(--ink);
+    overflow: visible;
+  }
+
+  .brand-mark path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 26;
+    stroke-linejoin: round;
+  }
+
+  /* warp-in logo: canvas star streaks + a projected 3D wireframe (see script at the bottom) */
+  .warp {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .warp canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
   }
 
   .hero-mark {
     position: absolute;
-    top: 40px;
-    right: -80px;
-    width: 520px;
-    opacity: 0.07;
-    filter: grayscale(1) brightness(3);
-    pointer-events: none;
-    z-index: -1;
+    top: 0;
+    right: -90px;
+    width: 580px;
+    height: 580px;
+    overflow: visible;
   }
 
+  .hero-mark path {
+    fill: none;
+    stroke-width: 9;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+
+  .hero-mark .base path { stroke: var(--ink); }
+  .hero-mark .draw path { stroke: var(--signal); }
+  /* the light glows turquoise, set apart from the lime accents */
+  .hero-mark { --pulse: #3ff2dc; }
+
+  .hero-mark .halo path {
+    stroke: var(--pulse);
+    stroke-width: 26;
+  }
+
+  .hero-mark .glow path {
+    stroke: var(--pulse);
+    filter: drop-shadow(0 0 5px var(--pulse));
+  }
+
+  .hero-mark .nodes circle {
+    fill: var(--pulse);
+    filter: drop-shadow(0 0 8px var(--pulse)) drop-shadow(0 0 22px rgba(63, 242, 220, 0.6));
+  }
+
+  @media (max-width: 860px) {
+    .hero { padding: 72px 0 64px; }
+    .hero-foot { grid-template-columns: 1fr; gap: 32px; }
+    .hero-mark { width: 380px; height: 380px; top: -40px; right: -130px; opacity: 0.6; }
+  }
+
+  /* ---------- Marquee ---------- */
+
+  .marquee {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--signal);
+    color: var(--signal-ink);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .marquee .track {
+    display: inline-flex;
+    animation: scroll 40s linear infinite;
+  }
+
+  .marquee span {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 14px 0;
+  }
+
+  .marquee span::after {
+    content: "✕";
+    margin: 0 28px;
+    font-weight: 400;
+  }
+
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee .track { animation: none; }
+  }
+
+  /* ---------- Sections ---------- */
+
   .section {
-    position: relative;
-    z-index: 1;
-    padding: 96px 0;
+    padding: 112px 0;
     border-top: 1px solid var(--line);
   }
 
-  .eyebrow {
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--ink-faint);
-    margin-bottom: 44px;
+  .section-head {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 48px;
+    margin-bottom: 64px;
   }
+
+  .section-head h2 {
+    font-size: clamp(32px, 4.6vw, 60px);
+    line-height: 1;
+    letter-spacing: -0.035em;
+    font-weight: 800;
+    margin: 0 0 20px;
+  }
+
+  .section-head p {
+    color: var(--ink-dim);
+    font-size: 18px;
+    max-width: 640px;
+    margin: 0;
+  }
+
+  @media (max-width: 860px) {
+    .section { padding: 80px 0; }
+    .section-head { grid-template-columns: 1fr; gap: 20px; margin-bottom: 44px; }
+  }
+
+  /* ---------- Manifesto ---------- */
+
+  .theses {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .theses li {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 48px;
+    padding: 36px 0;
+    border-bottom: 1px solid var(--line);
+    transition: background 0.2s ease;
+  }
+
+  .theses .n {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--signal);
+    padding-top: 10px;
+  }
+
+  .theses h3 {
+    font-size: clamp(24px, 3vw, 38px);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    font-weight: 700;
+    margin: 0 0 12px;
+  }
+
+  .theses p {
+    margin: 0;
+    color: var(--ink-dim);
+    font-size: 16px;
+    max-width: 640px;
+  }
+
+  @media (max-width: 860px) {
+    .theses li { grid-template-columns: 1fr; gap: 10px; padding: 28px 0; }
+    .theses .n { padding-top: 0; }
+  }
+
+  /* ---------- Build grid ---------- */
 
   .grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1px;
     background: var(--line);
     border: 1px solid var(--line);
@@ -114,70 +311,295 @@
 
   .grid .cell {
     background: var(--bg);
-    padding: 32px 28px;
+    padding: 36px 32px 40px;
+  }
+
+  .grid .cell .tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--signal);
+    margin-bottom: 28px;
+    display: block;
   }
 
   .grid .cell h3 {
-    font-size: 15px;
-    margin: 0 0 8px;
-    font-weight: 600;
-    letter-spacing: -0.005em;
+    font-size: 20px;
+    margin: 0 0 10px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
   }
 
   .grid .cell p {
-    font-size: 13.5px;
+    font-size: 15px;
     color: var(--ink-dim);
     margin: 0;
     line-height: 1.6;
   }
 
-  @media (max-width: 860px) {
+  @media (max-width: 960px) {
     .grid { grid-template-columns: 1fr 1fr; }
-    .hero-mark { display: none; }
+  }
+
+  @media (max-width: 600px) {
+    .grid { grid-template-columns: 1fr; }
+    .grid .cell { padding: 28px 22px 32px; }
+  }
+
+  /* ---------- Models ---------- */
+
+  .models {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    margin-bottom: 48px;
+  }
+
+  .model {
+    background: var(--bg);
+    padding: 40px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    transition: background 0.2s ease;
+  }
+
+  .model:hover { background: var(--bg-raised); }
+
+  .model .logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .model .logo svg {
+    width: 44px;
+    height: 44px;
+    color: var(--ink);
+    transition: color 0.2s ease;
+  }
+
+  .model:hover .logo svg { color: var(--signal); }
+
+  .model .logo b {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .model .by {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-top: -16px;
+  }
+
+  .model p {
+    margin: 0;
+    color: var(--ink-dim);
+    font-size: 15px;
+  }
+
+  @media (max-width: 860px) {
+    .models { grid-template-columns: 1fr; }
+  }
+
+  .specs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px;
+    font-size: 14.5px;
+    color: var(--ink-dim);
+  }
+
+  .specs strong {
+    display: block;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .specs strong::before {
+    content: "→ ";
+    color: var(--signal);
+  }
+
+  @media (max-width: 960px) {
+    .specs { grid-template-columns: 1fr 1fr; }
   }
 
   @media (max-width: 520px) {
-    .grid { grid-template-columns: 1fr; }
+    .specs { grid-template-columns: 1fr; gap: 24px; }
   }
 
-  .principles {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 48px;
+  .terminal {
+    margin-top: 56px;
+    border: 1px solid var(--line-strong);
+    background: var(--bg-raised);
+    font-family: var(--mono);
+    font-size: 13.5px;
+    line-height: 1.75;
+    overflow-x: auto;
   }
 
-  .principles .p {
-    font-size: 14px;
+  .terminal .chrome {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--line);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .terminal pre {
+    margin: 0;
+    padding: 20px 20px 22px;
     color: var(--ink-dim);
-    line-height: 1.65;
-    max-width: 320px;
   }
 
-  .principles .p strong {
-    display: block;
+  .terminal .p { color: var(--signal); }
+  .terminal .c { color: var(--ink-faint); }
+  .terminal .o { color: var(--ink); }
+
+  h3.sub {
+    font-family: var(--mono);
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     color: var(--ink);
     font-weight: 600;
-    font-size: 15px;
-    margin-bottom: 10px;
+    margin: 72px 0 24px;
   }
 
-  @media (max-width: 860px) {
-    .principles { grid-template-columns: 1fr; gap: 32px; }
+  .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  @media (max-width: 760px) {
+    .grid.two { grid-template-columns: 1fr; }
   }
 
-  .cta-section {
-    position: relative;
-    z-index: 1;
-    padding: 110px 0;
+  /* ---------- Closing ---------- */
+
+  .closing {
+    padding: 140px 0 128px;
     border-top: 1px solid var(--line);
   }
 
-  .cta-section h2 {
-    font-size: clamp(26px, 3.6vw, 40px);
-    letter-spacing: -0.02em;
-    margin: 0 0 32px;
-    font-weight: 600;
-    max-width: 520px;
+  .closing h2 {
+    font-size: clamp(44px, 8.5vw, 120px);
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin: 0 0 48px;
+  }
+
+  .closing h2 em {
+    font-style: normal;
+    color: var(--signal);
+  }
+
+  .closing p {
+    color: var(--ink-dim);
+    font-size: 18px;
+    max-width: 560px;
+    margin: 0 0 40px;
+  }
+
+  @media (max-width: 860px) {
+    .closing { padding: 96px 0 88px; }
+  }
+
+  /* ---------- Projects ---------- */
+
+  .proj {
+    background: var(--bg);
+    padding: 36px 32px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    text-decoration: none;
+    transition: background 0.2s ease;
+  }
+
+  .proj:hover { background: var(--bg-raised); }
+
+  .proj h3 {
+    font-family: var(--mono);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+
+  .proj p {
+    margin: 0;
+    color: var(--ink-dim);
+    font-size: 15px;
+    line-height: 1.6;
+    flex: 1;
+  }
+
+  .proj .head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 4px;
+  }
+
+  .proj .head img {
+    width: 72px;
+    height: 72px;
+    border-radius: 14px;
+    flex: none;
+  }
+
+  .proj p.problem {
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 500;
+    flex: none;
+  }
+
+  .proj .meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 12px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+    color: var(--ink-faint);
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+
+  .proj .meta .go { color: var(--signal); }
+
+  @media (max-width: 960px) {
+    .grid.three { grid-template-columns: 1fr; }
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 48px;
+  }
+
+  .split .terminal { margin-top: 0; }
+
+  @media (max-width: 860px) {
+    .split { grid-template-columns: 1fr; gap: 0; }
   }
 </style>
 </head>
@@ -186,77 +608,246 @@
 <header class="site">
   <nav class="bar wrap">
     <a class="brand" href="/">
-      <img src="/img/icon-white.png" alt="LunarGen">
+      <svg class="brand-mark" viewBox="0 0 427 377" aria-hidden="true"><path d="M142,8L404,240L12,368ZM142,8L143,236L404,240M143,236L12,368"/></svg>
       <span>LunarGen</span>
     </a>
     <div class="links">
-      <a href="#work">Work</a>
-      <a href="#contact">Contact</a>
+      <a href="#projects">Projects</a>
+      <a href="#tenets">Tenets</a>
+      <a href="#nix">Nix</a>
+      <a href="#models">Models</a>
     </div>
-    <a class="cta" href="mailto:aidan@lunargen.com">Contact</a>
+    <a class="cta" href="#join">Get in touch</a>
   </nav>
 </header>
 
 <main>
 
   <section class="hero">
-    <img class="hero-mark" src="/img/icon-white.png" alt="">
-    <div class="wrap">
-      <div class="kicker">Infrastructure &amp; Software</div>
-      <h1>Endurance, engineered.</h1>
-      <p class="lede">LunarGen builds software infrastructure engineered for the long run.</p>
-      <a class="btn" href="#contact">Contact</a>
+    <div class="warp" aria-hidden="true">
+      <canvas></canvas>
+      <svg class="hero-mark" viewBox="-300 -300 600 600">
+        <g class="base"><path pathLength="100"/><path pathLength="100"/></g>
+        <g class="draw"><path pathLength="100"/><path pathLength="100"/></g>
+        <defs><filter id="halo" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter></defs>
+        <g class="halo" filter="url(#halo)"><path/><path/><path/><path/><path/><path/></g>
+        <g class="glow"><path/><path/><path/><path/><path/><path/></g>
+        <g class="nodes"><circle r="0"/><circle r="0"/><circle r="0"/><circle r="0"/></g>
+      </svg>
     </div>
-  </section>
-
-  <section class="section" id="work">
     <div class="wrap">
-      <div class="eyebrow">What we do</div>
-      <div class="grid">
-        <div class="cell">
-          <h3>Infrastructure</h3>
-          <p>Cloud and on-prem systems built for uptime.</p>
-        </div>
-        <div class="cell">
-          <h3>Systems engineering</h3>
-          <p>Backends and platforms designed to hold under load.</p>
-        </div>
-        <div class="cell">
-          <h3>Reliability</h3>
-          <p>Monitoring, incident response, and hardening.</p>
-        </div>
-        <div class="cell">
-          <h3>Migration</h3>
-          <p>Moving critical systems without downtime.</p>
+      <span class="label"><span class="hash">//</span> LunarGen, an open source lab</span>
+      <h1>The future<br>is <span class="free">super.</span></h1>
+      <div class="hero-foot">
+        <p class="lede"><strong>Privacy and data ownership start with the individual.</strong> We build open source software that you run on your own hardware, and we help you host open models the same way. Everything is MIT licensed, built with Nix and powered by NixOS.</p>
+        <div class="actions">
+          <a class="btn solid" href="#projects">See the projects &darr;</a>
+          <a class="btn" href="#models">Host your own models</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="approach">
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span>The future is super</span><span>Freedom of information</span><span>Freedom of knowledge</span><span>Radical open source</span><span>Built with Nix, powered by NixOS</span><span>Run it yourself</span>
+      <span>The future is super</span><span>Freedom of information</span><span>Freedom of knowledge</span><span>Radical open source</span><span>Built with Nix, powered by NixOS</span><span>Run it yourself</span>
+    </div>
+  </div>
+
+  <section class="section" id="projects">
     <div class="wrap">
-      <div class="eyebrow">How we work</div>
-      <div class="principles">
-        <div class="p">
-          <strong>Small team</strong>
-          Every system is built and operated by senior engineers, directly.
+      <div class="section-head">
+        <span class="label"><span class="hash">01</span> / Projects</span>
+        <div>
+          <h2>Each one replaces something we stopped trusting.</h2>
+          <p>We didn't set out to build a suite of apps. Every project started with a product we relied on and couldn't keep using. All of them are open source, run as a Go server on SQLite that you host yourself, and ship with a NixOS module.</p>
         </div>
-        <div class="p">
-          <strong>Fewer moving parts</strong>
-          Simple systems break less. We keep them simple.
+      </div>
+      <div class="grid three">
+        <a class="proj" href="https://github.com/canavan-a/super-chat">
+          <div class="head"><img src="/img/apps/super-chat.png" alt="" width="72" height="72"><h3>super-chat</h3></div>
+          <p class="problem">There's no practical way to self-host Signal, and Telegram uploads your address book and tells your contacts the moment you join.</p>
+          <p>So we built end-to-end encrypted group chat that runs on your own server. There are no phone numbers or accounts. Your identity is a key on your phone, and the server only ever stores ciphertext.</p>
+          <div class="meta"><span>TypeScript, Go &middot; MIT</span><span class="go">canavan-a/super-chat &rarr;</span></div>
+        </a>
+        <a class="proj" href="https://github.com/canavan-a/super-badger">
+          <div class="head"><img src="/img/apps/super-badger.png" alt="" width="72" height="72"><h3>super-badger</h3></div>
+          <p class="problem">Agent harnesses assume a hosted model with a huge context window that never goes down. None of them were built for people running models on their own GPUs.</p>
+          <p>super-badger sits in front of opencode and adds what local inference needs. It tells you when the model box is down, shows GPU temperature and tokens per second next to the chat, and pings your phone when a slow run needs you.</p>
+          <div class="meta"><span>Go &middot; MIT</span><span class="go">canavan-a/super-badger &rarr;</span></div>
+        </a>
+        <a class="proj" href="https://github.com/canavan-a/super-atlas">
+          <div class="head"><img src="/img/apps/super-atlas.png" alt="" width="72" height="72"><h3>super-atlas</h3></div>
+          <p class="problem">Life360 was caught selling its users' locations to data brokers. Where you are, all day, is about the most personal data you have.</p>
+          <p>super-atlas shows your friends on a map and does nothing else. It runs on your server, has no ads and no feed, and ghost mode hides you from everyone until you turn it off.</p>
+          <div class="meta"><span>TypeScript, Go &middot; MIT</span><span class="go">canavan-a/super-atlas &rarr;</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tenets">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label"><span class="hash">02</span> / Tenets</span>
+        <div>
+          <h2>What we believe.</h2>
+          <p>Open source is how we work. Underneath it is an older question: who gets to own powerful technology? We think the answer is everyone, and software is the part we can build today.</p>
         </div>
-        <div class="p">
-          <strong>Reproducible</strong>
-          Infrastructure as code, built with Nix where it fits.
+      </div>
+      <ol class="theses">
+        <li>
+          <span class="n">01</span>
+          <div>
+            <h3>Technology belongs to the people.</h3>
+            <p>The printing press, radio, encryption and satellite navigation all started out in the hands of states and large institutions, and all of them ended up in ordinary hands. Every time that happened, people got freer. We want to help it happen sooner.</p>
+          </div>
+        </li>
+        <li>
+          <span class="n">02</span>
+          <div>
+            <h3>Capability shouldn't be a privilege.</h3>
+            <p>When only institutions hold the best tools, everyone else has to take their word for things. A public that's equipped as well as the people who govern it can check them, keep them honest, and look after itself.</p>
+          </div>
+        </li>
+        <li>
+          <span class="n">03</span>
+          <div>
+            <h3>Own the hardware.</h3>
+            <p>GPUs, radios, flight controllers, sensors. The machines that compute, transmit and see should be things you can buy, open up, repair and run without asking anyone for permission.</p>
+          </div>
+        </li>
+        <li>
+          <span class="n">04</span>
+          <div>
+            <h3>Your data is your property.</h3>
+            <p>What you write, where you go and who you talk to belongs to you. A company holding it is a custodian at best, and we'd rather it never held it at all.</p>
+          </div>
+        </li>
+        <li>
+          <span class="n">05</span>
+          <div>
+            <h3>Knowledge should move freely.</h3>
+            <p>Locking information up mostly decides who gets to use it. We'd rather publish the schematics, firmware, weights and research, so anyone can learn from them and build on top.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="nix">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label"><span class="hash">03</span> / Nix</span>
+        <div>
+          <h2>Built with Nix,<br>powered by NixOS.</h2>
+          <p>Every project ships a flake and a NixOS module. Builds are reproducible, so you can check that the binary you run came from the source you read. Deploying is a few lines of config, and rolling back is one command.</p>
+        </div>
+      </div>
+      <div class="split">
+        <div></div>
+        <div class="terminal">
+          <div class="chrome"><span>configuration.nix</span><span>nixos-rebuild switch</span></div>
+<pre><span class="o">services.superchat = {
+  enable = true;
+  publicOrigin = <span class="p">"https://chat.example.com"</span>;
+};
+
+services.superbadger = {
+  enable = true;
+  web.enable = true;
+};</span></pre>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="cta-section" id="contact">
+  <section class="section" id="models">
     <div class="wrap">
-      <h2>Get in touch.</h2>
-      <a class="btn" href="mailto:aidan@lunargen.com">aidan@lunargen.com</a>
+      <div class="section-head">
+        <span class="label"><span class="hash">04</span> / Open models</span>
+        <div>
+          <h2>We'll help you host your own models.</h2>
+          <p>Qwen, GLM and DeepSeek publish their weights, and they're good enough for real work now. The hard part is getting them to run well on your own hardware. We help you pick a model and the machines for it, set it all up with Nix, and stick around for as long as you want us to.</p>
+        </div>
+      </div>
+
+
+      <div class="models">
+        <div class="model">
+          <div class="logo">
+            <svg aria-hidden="true" fill="currentColor" fill-rule="evenodd" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.604 1.34c.393.69.784 1.382 1.174 2.075a.18.18 0 00.157.091h5.552c.174 0 .322.11.446.327l1.454 2.57c.19.337.24.478.024.837-.26.43-.513.864-.76 1.3l-.367.658c-.106.196-.223.28-.04.512l2.652 4.637c.172.301.111.494-.043.77-.437.785-.882 1.564-1.335 2.34-.159.272-.352.375-.68.37-.777-.016-1.552-.01-2.327.016a.099.099 0 00-.081.05 575.097 575.097 0 01-2.705 4.74c-.169.293-.38.363-.725.364-.997.003-2.002.004-3.017.002a.537.537 0 01-.465-.271l-1.335-2.323a.09.09 0 00-.083-.049H4.982c-.285.03-.553-.001-.805-.092l-1.603-2.77a.543.543 0 01-.002-.54l1.207-2.12a.198.198 0 000-.197 550.951 550.951 0 01-1.875-3.272l-.79-1.395c-.16-.31-.173-.496.095-.965.465-.813.927-1.625 1.387-2.436.132-.234.304-.334.584-.335a338.3 338.3 0 012.589-.001.124.124 0 00.107-.063l2.806-4.895a.488.488 0 01.422-.246c.524-.001 1.053 0 1.583-.006L11.704 1c.341-.003.724.032.9.34zm-3.432.403a.06.06 0 00-.052.03L6.254 6.788a.157.157 0 01-.135.078H3.253c-.056 0-.07.025-.041.074l5.81 10.156c.025.042.013.062-.034.063l-2.795.015a.218.218 0 00-.2.116l-1.32 2.31c-.044.078-.021.118.068.118l5.716.008c.046 0 .08.02.104.061l1.403 2.454c.046.081.092.082.139 0l5.006-8.76.783-1.382a.055.055 0 01.096 0l1.424 2.53a.122.122 0 00.107.062l2.763-.02a.04.04 0 00.035-.02.041.041 0 000-.04l-2.9-5.086a.108.108 0 010-.113l.293-.507 1.12-1.977c.024-.041.012-.062-.035-.062H9.2c-.059 0-.073-.026-.043-.077l1.434-2.505a.107.107 0 000-.114L9.225 1.774a.06.06 0 00-.053-.031zm6.29 8.02c.046 0 .058.02.034.06l-.832 1.465-2.613 4.585a.056.056 0 01-.05.029.058.058 0 01-.05-.029L8.498 9.841c-.02-.034-.01-.052.028-.054l.216-.012 6.722-.012z"></path></svg>
+            <b>Qwen</b>
+          </div>
+          <div class="by">by Alibaba Qwen</div>
+          <p>Sizes from a laptop up to a multi-GPU server. Good at code, and handles many languages well.</p>
+        </div>
+        <div class="model">
+          <div class="logo">
+            <svg aria-hidden="true" fill="currentColor" fill-rule="evenodd" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.105 2L9.927 4.953H.653L2.83 2h9.276zM23.254 19.048L21.078 22h-9.242l2.174-2.952h9.244zM24 2L9.264 22H0L14.736 2H24z"></path></svg>
+            <b>GLM</b>
+          </div>
+          <div class="by">by Z.ai</div>
+          <p>Strong at tool calling and agent work, with long context. A good fit behind super-badger.</p>
+        </div>
+        <div class="model">
+          <div class="logo">
+            <svg aria-hidden="true" fill="currentColor" fill-rule="evenodd" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z"></path></svg>
+            <b>DeepSeek</b>
+          </div>
+          <div class="by">by DeepSeek</div>
+          <p>Large mixture-of-experts models, including reasoning variants, for when you have the GPUs.</p>
+        </div>
+      </div>
+
+      <h3 class="sub">Why run a model offline</h3>
+      <div class="grid two">
+        <div class="cell">
+          <span class="tag">Privacy</span>
+          <h3>Your prompts stay with you</h3>
+          <p>Whatever you paste into a hosted API, whether that's contracts, patient notes, source code or a private journal, ends up on someone else's servers under their retention policy. On your own machine it never leaves the room, and there's no outside processor to put in a compliance report.</p>
+        </div>
+        <div class="cell">
+          <span class="tag">Control</span>
+          <h3>Nobody can change it on you</h3>
+          <p>Hosted models get retired, quietly swapped for new versions, repriced or rate-limited, and accounts get banned. Weights on your own disk give the same answers next year as they do today.</p>
+        </div>
+        <div class="cell">
+          <span class="tag">Offline</span>
+          <h3>It works without the internet</h3>
+          <p>On a boat, at a field site, inside an air-gapped lab, or during an outage. If the network itself is part of your threat model, you can take it out of the picture.</p>
+        </div>
+        <div class="cell">
+          <span class="tag">Cost</span>
+          <h3>You pay for hardware, not tokens</h3>
+          <p>Coding agents and batch jobs can run all day. With your own GPUs the cost is power and hardware you already own, and it doesn't go up the more you use it.</p>
+        </div>
+      </div>
+
+      <h3 class="sub">How we help</h3>
+      <div class="specs">
+        <div><strong>Pick the setup</strong>We match a model and size to your work, your GPUs and your budget, from one workstation to a rack.</div>
+        <div><strong>Build it with Nix</strong>An inference server with an OpenAI-compatible API, so your existing tools connect to it unchanged.</div>
+        <div><strong>Hand it over</strong>You get the config and the docs. It's yours and it keeps running without us.</div>
+        <div><strong>Stay on if you want</strong>New weights, tuning and monitoring. Don't have the hardware? We can run a machine just for you.</div>
+      </div>
+
+      <div class="actions" style="margin-top:56px">
+        <a class="btn solid" href="mailto:aidan@lunargen.com?subject=Hosting%20open%20models">Talk to us about hosting &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing" id="join">
+    <div class="wrap">
+      <span class="label" style="display:block;margin-bottom:36px"><span class="hash">05</span> / Get in touch</span>
+      <h2>Start with<br><em>your own<br>data.</em></h2>
+      <p>Want help self-hosting one of our apps, or help getting a model running on your own hardware? Or is there a tool that should exist in the open and doesn't yet? Send an email.</p>
+      <div class="actions">
+        <a class="btn solid" href="mailto:aidan@lunargen.com">aidan@lunargen.com</a>
+        <a class="btn" href="https://github.com/canavan-a">github.com/canavan-a</a>
+      </div>
     </div>
   </section>
 
@@ -266,42 +857,231 @@
   <div class="wrap">
     <div class="row">
       <div class="brand-mini">
-        <img src="/img/icon-white.png" alt="LunarGen">
-        <span>&copy; <span id="year"></span> LunarGen</span>
+        <img src="/img/icon-white.png" alt="">
+        <span>&copy; <span id="year"></span> LunarGen &middot; the future is super</span>
       </div>
       <div class="legal-links">
         <a href="/privacy.html">Privacy</a>
         <a href="/terms.html">Terms</a>
       </div>
-      <img src="/img/nix-snowflake.svg" alt="Nix" title="Built with Nix" width="18" height="18" style="opacity:0.45">
+      <img src="/img/nix-snowflake.svg" alt="Nix" title="Built with Nix, powered by NixOS" width="18" height="18" style="opacity:0.45">
     </div>
+    <div class="pledge"><b>●</b> This site sets no cookies, runs no analytics and loads nothing from third parties.</div>
   </div>
 </footer>
 
-<div id="cookie-banner" class="hidden">
-  <p>We use minimal, essential cookies to run this site. No tracking or advertising cookies are set. See our <a href="/privacy.html">Privacy Policy</a> for details.</p>
-  <div class="actions">
-    <button class="decline" id="cookie-decline">Decline</button>
-    <button class="accept" id="cookie-accept">Accept</button>
-  </div>
-</div>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 
 <script>
-  document.getElementById('year').textContent = new Date().getFullYear();
-
+  // Hero logo: drops out of warp behind a field of star streaks, traces its edges, then idles in 3D.
   (function () {
-    var KEY = 'lunargen_cookie_choice';
-    var banner = document.getElementById('cookie-banner');
-    var stored = localStorage.getItem(KEY);
-    if (!stored) {
-      banner.classList.remove('hidden');
+    var hero = document.querySelector('.hero');
+    var svg = hero.querySelector('.hero-mark');
+    var canvas = hero.querySelector('.warp canvas');
+    var ctx = canvas.getContext('2d');
+    var base = svg.querySelectorAll('.base path');
+    var draw = svg.querySelectorAll('.draw path');
+    var halo = svg.querySelectorAll('.halo path');
+    var glow = svg.querySelectorAll('.glow path');
+    var nodes = svg.querySelectorAll('.nodes circle');
+    var brand = document.querySelector('.brand-mark');
+    var EDGES = [['A', 'B'], ['B', 'C'], ['C', 'A'], ['A', 'O'], ['O', 'B'], ['O', 'C']];
+    var CORNERS = ['A', 'B', 'C', 'O'];
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Logo corners in icon pixels. O is the apex pointing at the viewer, so the shape is a real tetrahedron.
+    var F = 1600;
+    var flat = { A: [142, 4], B: [408, 240], C: [8, 372], O: [143, 236] };
+    var depth = { A: -50, B: -50, C: -50, O: 150 };
+    var V = {};
+    Object.keys(flat).forEach(function (k) {
+      // pre-scale so the resting perspective projection matches the logo exactly
+      var s = (F - depth[k]) / F;
+      V[k] = [(flat[k][0] - 175) * s, (flat[k][1] - 213) * s, depth[k]];
+    });
+
+    function project(rx, ry, dist) {
+      var out = {};
+      var cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx);
+      Object.keys(V).forEach(function (k) {
+        var x = V[k][0], y = V[k][1], z = V[k][2];
+        var x1 = x * cy + z * sy, z1 = -x * sy + z * cy;
+        var y2 = y * cx - z1 * sx, z2 = y * sx + z1 * cx;
+        var s = F / (F + dist - z2);
+        out[k] = (x1 * s).toFixed(1) + ',' + (y2 * s).toFixed(1);
+      });
+      return out;
     }
-    function choose(value) {
-      localStorage.setItem(KEY, value);
-      banner.classList.add('hidden');
+
+    function setShape(p) {
+      // two strokes cover all six edges: A-B-C-A-O-B, then O-C
+      var d1 = 'M' + p.A + 'L' + p.B + 'L' + p.C + 'L' + p.A + 'L' + p.O + 'L' + p.B;
+      var d2 = 'M' + p.O + 'L' + p.C;
+      [base, draw].forEach(function (g) {
+        g[0].setAttribute('d', d1);
+        g[1].setAttribute('d', d2);
+      });
+      EDGES.forEach(function (e, i) {
+        var d = 'M' + p[e[0]] + 'L' + p[e[1]];
+        halo[i].setAttribute('d', d);
+        glow[i].setAttribute('d', d);
+      });
+      CORNERS.forEach(function (k, i) {
+        var c = p[k].split(',');
+        nodes[i].setAttribute('cx', c[0]);
+        nodes[i].setAttribute('cy', c[1]);
+      });
     }
-    document.getElementById('cookie-accept').addEventListener('click', function () { choose('accepted'); });
-    document.getElementById('cookie-decline').addEventListener('click', function () { choose('declined'); });
+
+    function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+    function expoOut(x) { return x >= 1 ? 1 : 1 - Math.pow(2, -10 * x); }
+    function cubicInOut(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+    function style(g, opacity, dash, offset) {
+      for (var i = 0; i < g.length; i++) {
+        g[i].style.opacity = opacity;
+        if (dash) g[i].style.strokeDasharray = dash[i];
+        if (offset) g[i].style.strokeDashoffset = offset[i];
+      }
+    }
+
+    if (reduce) {
+      setShape(project(0, 0, 0));
+      style(base, 0.22);
+      style(draw, 0);
+      style(halo, 0);
+      style(glow, 0);
+      style(nodes, 0);
+      return;
+    }
+
+    // ---- star streaks ----
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = 0, H = 0, ox = 0, oy = 0, maxR = 0;
+    var stars = [];
+
+    function resize() {
+      W = hero.clientWidth;
+      H = hero.clientHeight;
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var h = hero.getBoundingClientRect(), m = svg.getBoundingClientRect();
+      ox = m.left - h.left + m.width / 2;
+      oy = m.top - h.top + m.height / 2;
+      maxR = Math.hypot(Math.max(ox, W - ox), Math.max(oy, H - oy));
+    }
+
+    function star(fresh) {
+      return {
+        a: Math.random() * Math.PI * 2,
+        r: fresh ? Math.random() * maxR : 4 + Math.random() * 40,
+        s: 0.35 + Math.random() * 0.65,
+        lime: Math.random() < 0.18
+      };
+    }
+
+    resize();
+    for (var i = 0; i < 240; i++) stars.push(star(true));
+    window.addEventListener('resize', resize);
+
+    // ---- pointer parallax ----
+    var mx = 0, my = 0, px = 0, py = 0;
+    window.addEventListener('pointermove', function (e) {
+      mx = e.clientX / window.innerWidth - 0.5;
+      my = e.clientY / window.innerHeight - 0.5;
+    });
+
+    var visible = true;
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(hero);
+
+    var WARP = 2.0;
+    // each edge breathes on its own slow, uneven rhythm: three sines at unrelated speeds never quite repeat
+    var seeds = EDGES.map(function () {
+      return { p: Math.random() * 20, s: 0.75 + Math.random() * 0.5 };
+    });
+
+    function radiate(t, on) {
+      var swell = 0.5 + 0.5 * Math.sin(t * 0.55 + 0.6 * Math.sin(t * 0.21));
+      var lit = seeds.map(function (s) {
+        var v = 0.55 * Math.sin(t * 0.9 * s.s + s.p) + 0.3 * Math.sin(t * 0.47 + s.p * 1.7) + 0.15 * Math.sin(t * 1.8 * s.s + s.p * 0.6);
+        return on * Math.pow(0.2 + 0.8 * (0.6 * (0.5 + 0.5 * v) + 0.4 * swell), 1.6);
+      });
+      for (var i = 0; i < lit.length; i++) {
+        glow[i].style.opacity = lit[i];
+        halo[i].style.opacity = lit[i] * 0.5;
+      }
+      // a corner shines with the edges that meet at it
+      CORNERS.forEach(function (k, i) {
+        var sum = 0, n = 0;
+        EDGES.forEach(function (e, j) { if (e[0] === k || e[1] === k) { sum += lit[j]; n++; } });
+        var c = sum / n;
+        nodes[i].setAttribute('r', (3 + c * 7).toFixed(1));
+        nodes[i].style.opacity = c;
+      });
+      return lit.reduce(function (a, b) { return a + b; }, 0) / lit.length;
+    }
+
+    var start = null, last = 0;
+
+    function frame(now) {
+      requestAnimationFrame(frame);
+      if (start === null) { start = now; last = now; }
+      var t = (now - start) / 1000;
+      var dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      if (!visible) return;
+
+      // arrival: falls out of warp from far away, spinning down as it brakes
+      var e = expoOut(t / WARP);
+      px += (mx - px) * 0.04;
+      py += (my - py) * 0.04;
+      // once settled it only drifts a few degrees and bobs a few pixels
+      var ry = (1 - e) * Math.PI * 2.5 + e * (0.09 * Math.sin(t * 0.4) + 0.04 * Math.sin(t * 0.17) + px * 0.12);
+      var rx = (1 - e) * 0.9 + e * (0.05 * Math.sin(t * 0.31) - py * 0.08);
+      svg.style.transform = 'translateY(' + (e * 5 * Math.sin(t * 0.5)).toFixed(2) + 'px)';
+      setShape(project(rx, ry, (1 - e) * 9000));
+
+      // lime draws the edges in as it arrives, then hands off to the dim resting lines
+      var d = cubicInOut(clamp((t - 0.7) / 1.5));
+      style(draw, 1 - clamp((t - 2.6) / 1.0), [d * 100 + ' 100', d * 100 + ' 100']);
+      style(base, 0.2 * clamp((t - 1.8) / 1.2));
+
+      // the wireframe radiates turquoise light once it has settled
+      var lit = radiate(t, clamp((t - 2.4) / 1.6));
+
+      // the nav icon takes on whatever color the big logo is showing: lime while it draws in, then the turquoise glow
+      var lime = d * (1 - clamp((t - 2.6) / 1.0));
+      var turq = Math.min(1, lit * 1.3) * (1 - lime);
+      var ink = 1 - lime - turq;
+      brand.style.color = 'rgb(' +
+        Math.round(242 * ink + 200 * lime + 63 * turq) + ',' +
+        Math.round(241 * ink + 255 * lime + 242 * turq) + ',' +
+        Math.round(236 * ink + 46 * lime + 220 * turq) + ')';
+      brand.style.filter = 'drop-shadow(0 0 ' + (6 * (lime + turq)).toFixed(1) + 'px rgba(' + (lime > turq ? '200,255,46' : '63,242,220') + ',' + (0.8 * (lime + turq)).toFixed(2) + '))';
+
+      // stars streak hard during the warp, then settle into a slow drift
+      var v = 2400 * Math.exp(-t * 2.0) + 16;
+      var glow = 0.35 + 0.65 * (1 - e);
+      ctx.clearRect(0, 0, W, H);
+      ctx.lineCap = 'round';
+      for (var i = 0; i < stars.length; i++) {
+        var s = stars[i];
+        var k = 0.15 + s.r / maxR;
+        s.r += v * s.s * k * dt;
+        if (s.r > maxR) { stars[i] = star(false); continue; }
+        var len = Math.min(v * s.s * k * 0.09, 420) + 1;
+        var ca = Math.cos(s.a), sa = Math.sin(s.a);
+        var a = Math.min(1, s.r / 140) * glow * s.s;
+        ctx.strokeStyle = s.lime ? 'rgba(200,255,46,' + a + ')' : 'rgba(242,241,236,' + a * 0.8 + ')';
+        ctx.lineWidth = s.lime ? 1.6 : 1.1;
+        ctx.beginPath();
+        ctx.moveTo(ox + ca * s.r, oy + sa * s.r);
+        ctx.lineTo(ox + ca * Math.max(0, s.r - len), oy + sa * Math.max(0, s.r - len));
+        ctx.stroke();
+      }
+    }
+
+    requestAnimationFrame(frame);
   })();
 </script>
 
