@@ -155,6 +155,7 @@
   }
 
   .hero-mark .base path { stroke: var(--ink); }
+  .hero-mark .ghost path { stroke: var(--signal); stroke-width: 6; opacity: 0; }
   .hero-mark .draw path { stroke: var(--signal); }
   /* the light glows turquoise, set apart from the lime accents */
   .hero-mark { --pulse: #3ff2dc; }
@@ -627,6 +628,7 @@
     <div class="warp" aria-hidden="true">
       <canvas></canvas>
       <svg class="hero-mark" viewBox="-300 -300 600 600">
+        <g class="ghost"><path/><path/><path/><path/><path/></g>
         <g class="base"><path pathLength="100"/><path pathLength="100"/></g>
         <g class="draw"><path pathLength="100"/><path pathLength="100"/></g>
         <defs><filter id="halo" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter></defs>
@@ -885,6 +887,7 @@ services.superbadger = {
     var glow = svg.querySelectorAll('.glow path');
     var nodes = svg.querySelectorAll('.nodes circle');
     var brand = document.querySelector('.brand-mark');
+    var ghosts = svg.querySelectorAll('.ghost path');
     var EDGES = [['A', 'B'], ['B', 'C'], ['C', 'A'], ['A', 'O'], ['O', 'B'], ['O', 'C']];
     var CORNERS = ['A', 'B', 'C', 'O'];
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -913,6 +916,10 @@ services.superbadger = {
       return out;
     }
 
+    function wire(p) {
+      return 'M' + p.A + 'L' + p.B + 'L' + p.C + 'L' + p.A + 'L' + p.O + 'L' + p.B + 'M' + p.O + 'L' + p.C;
+    }
+
     function setShape(p) {
       // two strokes cover all six edges: A-B-C-A-O-B, then O-C
       var d1 = 'M' + p.A + 'L' + p.B + 'L' + p.C + 'L' + p.A + 'L' + p.O + 'L' + p.B;
@@ -934,8 +941,6 @@ services.superbadger = {
     }
 
     function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
-    function expoOut(x) { return x >= 1 ? 1 : 1 - Math.pow(2, -10 * x); }
-    function cubicInOut(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
     function style(g, opacity, dash, offset) {
       for (var i = 0; i < g.length; i++) {
         g[i].style.opacity = opacity;
@@ -951,6 +956,7 @@ services.superbadger = {
       style(halo, 0);
       style(glow, 0);
       style(nodes, 0);
+      style(ghosts, 0);
       return;
     }
 
@@ -994,7 +1000,16 @@ services.superbadger = {
     var visible = true;
     new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(hero);
 
-    var WARP = 2.0;
+    // timeline (seconds): hyperspace until HOLD, the slam-in takes SNAP, it lands at LAND
+    var HOLD = 0.55, SNAP = 0.38, LAND = HOLD + SNAP;
+
+    function distAt(t) {
+      if (t < HOLD) return 30000;
+      if (t < LAND) return 30000 * Math.pow(1 - (t - HOLD) / SNAP, 4);
+      // overshoots toward the viewer, then springs back into place
+      var s = t - LAND;
+      return -320 * Math.exp(-7 * s) * Math.sin(16 * s);
+    }
     // each edge breathes on its own slow, uneven rhythm: three sines at unrelated speeds never quite repeat
     var seeds = EDGES.map(function () {
       return { p: Math.random() * 20, s: 0.75 + Math.random() * 0.5 };
@@ -1031,26 +1046,40 @@ services.superbadger = {
       last = now;
       if (!visible) return;
 
-      // arrival: falls out of warp from far away, spinning down as it brakes
-      var e = expoOut(t / WARP);
+      // arrival: a beat of pure hyperspace, then the logo slams in from deep space and recoils as it lands
+      var a = clamp((t - HOLD) / SNAP);
+      var settle = clamp((t - LAND) / 0.8);
+      var since = t - LAND;
       px += (mx - px) * 0.04;
       py += (my - py) * 0.04;
       // once settled it only drifts a few degrees and bobs a few pixels
-      var ry = (1 - e) * Math.PI * 2.5 + e * (0.09 * Math.sin(t * 0.4) + 0.04 * Math.sin(t * 0.17) + px * 0.12);
-      var rx = (1 - e) * 0.9 + e * (0.05 * Math.sin(t * 0.31) - py * 0.08);
-      svg.style.transform = 'translateY(' + (e * 5 * Math.sin(t * 0.5)).toFixed(2) + 'px)';
-      setShape(project(rx, ry, (1 - e) * 9000));
+      var ry = (1 - a) * 1.2 + settle * (0.09 * Math.sin(t * 0.4) + 0.04 * Math.sin(t * 0.17) + px * 0.12);
+      var rx = (1 - a) * 0.5 + settle * (0.05 * Math.sin(t * 0.31) - py * 0.08);
+      setShape(project(rx, ry, distAt(t)));
 
-      // lime draws the edges in as it arrives, then hands off to the dim resting lines
-      var d = cubicInOut(clamp((t - 0.7) / 1.5));
-      style(draw, 1 - clamp((t - 2.6) / 1.0), [d * 100 + ' 100', d * 100 + ' 100']);
-      style(base, 0.2 * clamp((t - 1.8) / 1.2));
+      // afterimages strung out behind it along the approach
+      for (var g = 0; g < ghosts.length; g++) {
+        var gt = t - (g + 1) * 0.022;
+        var on = t > HOLD && gt > HOLD - 0.05 && since < 0.12 ? (1 - g / ghosts.length) * 0.55 : 0;
+        ghosts[g].style.opacity = on;
+        if (on) ghosts[g].setAttribute('d', wire(project(rx, ry, distAt(gt))));
+      }
+
+      // impact: a short shake as it hits
+      var shake = since > 0 && since < 0.5 ? 8 * Math.exp(-since * 9) : 0;
+      svg.style.transform = 'translate(' + (shake * Math.sin(since * 83)).toFixed(2) + 'px,' +
+        (settle * 5 * Math.sin(t * 0.5) + shake * Math.cos(since * 67)).toFixed(2) + 'px)';
+
+      // it arrives fully lit in lime, then cools to the dim resting lines
+      var d = t > HOLD ? 1 - clamp((since - 0.5) / 1.0) : 0;
+      style(draw, d, ['100 0', '100 0']);
+      style(base, 0.2 * clamp((since - 0.3) / 1.0));
 
       // the wireframe radiates turquoise light once it has settled
-      var lit = radiate(t, clamp((t - 2.4) / 1.6));
+      var lit = radiate(t, clamp((since - 0.8) / 1.4));
 
-      // the nav icon takes on whatever color the big logo is showing: lime while it draws in, then the turquoise glow
-      var lime = d * (1 - clamp((t - 2.6) / 1.0));
+      // the nav icon takes on whatever color the big logo is showing: lime as it lands, then the turquoise glow
+      var lime = d * a;
       var turq = Math.min(1, lit * 1.3) * (1 - lime);
       var ink = 1 - lime - turq;
       brand.style.color = 'rgb(' +
@@ -1059,17 +1088,33 @@ services.superbadger = {
         Math.round(236 * ink + 46 * lime + 220 * turq) + ')';
       brand.style.filter = 'drop-shadow(0 0 ' + (6 * (lime + turq)).toFixed(1) + 'px rgba(' + (lime > turq ? '200,255,46' : '63,242,220') + ',' + (0.8 * (lime + turq)).toFixed(2) + '))';
 
-      // stars streak hard during the warp, then settle into a slow drift
-      var v = 2400 * Math.exp(-t * 2.0) + 16;
-      var glow = 0.35 + 0.65 * (1 - e);
+      // stars are long hyperspace streaks until the logo lands, then collapse into a slow drift
+      var v = since < 0 ? 6500 * Math.min(1, t / 0.12) : 6500 * Math.exp(-since * 6) + 16;
+      var glow = since < 0 ? 1 : 0.35 + 0.65 * Math.exp(-since * 3);
       ctx.clearRect(0, 0, W, H);
+
+      // the flash and shockwave ring where it drops out of warp
+      if (since > 0 && since < 1.4) {
+        var fl = Math.exp(-since * 5);
+        var grad = ctx.createRadialGradient(ox, oy, 0, ox, oy, 120 + since * 900);
+        grad.addColorStop(0, 'rgba(255,255,255,' + 0.6 * fl + ')');
+        grad.addColorStop(0.25, 'rgba(200,255,46,' + 0.35 * fl + ')');
+        grad.addColorStop(1, 'rgba(200,255,46,0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = 'rgba(200,255,46,' + 0.7 * Math.exp(-since * 3) + ')';
+        ctx.lineWidth = 3 * (1 - since / 1.4) + 0.5;
+        ctx.beginPath();
+        ctx.arc(ox, oy, since * 1500, 0, Math.PI * 2);
+        ctx.stroke();
+      }
       ctx.lineCap = 'round';
       for (var i = 0; i < stars.length; i++) {
         var s = stars[i];
         var k = 0.15 + s.r / maxR;
         s.r += v * s.s * k * dt;
         if (s.r > maxR) { stars[i] = star(false); continue; }
-        var len = Math.min(v * s.s * k * 0.09, 420) + 1;
+        var len = Math.min(v * s.s * k * 0.09, 900) + 1;
         var ca = Math.cos(s.a), sa = Math.sin(s.a);
         var a = Math.min(1, s.r / 140) * glow * s.s;
         ctx.strokeStyle = s.lime ? 'rgba(200,255,46,' + a + ')' : 'rgba(242,241,236,' + a * 0.8 + ')';
