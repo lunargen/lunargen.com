@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Builds LunarGen and installs it as a systemd service on Debian.
+# Builds Lunargen and installs it as a systemd service on Debian.
 # Run as: sudo ./install.sh
 
 if [[ $EUID -ne 0 ]]; then
@@ -24,5 +24,5 @@ echo "Reloading systemd and starting the service..."
 systemctl daemon-reload
 systemctl enable --now lunargen
 
-echo "Done. LunarGen is running at http://localhost:9393"
+echo "Done. Lunargen is running at http://localhost:9393"
 systemctl status lunargen --no-pager

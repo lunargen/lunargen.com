@@ -22,7 +22,7 @@ func main() {
 	mux.Handle("/", fileServer)
 
 	addr := "localhost:9393"
-	log.Printf("LunarGen serving on http://%s", addr)
+	log.Printf("Lunargen serving on http://%s", addr)
 	if err := http.ListenAndServe(addr, mux); err != nil {
 		log.Fatal(err)
 	}

@@ -1,5 +1,5 @@
 [Unit]
-Description=LunarGen website
+Description=Lunargen website
 After=network.target
 
 [Service]
