@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lunargen · Self-hosted open source apps &amp; private AI models</title>
-<meta name="description" content="Lunargen is an open source lab. We build self-hostable, privacy-first apps (super-chat, super-badger, super-atlas) with Nix, and host Qwen, GLM and DeepSeek models on hardware you control.">
+<meta name="description" content="Lunargen is an open source lab. We build self-hostable, privacy-first apps (super-chat, super-badger, super-atlas, super-matrix) with Nix, and host Qwen, GLM and DeepSeek models on hardware you control.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://lunargen.com/">
 <meta name="theme-color" content="#08090a">
@@ -66,6 +66,15 @@
       "name": "super-atlas",
       "description": "Self-hosted location sharing with friends on a map. No ads, no feed, and a ghost mode.",
       "codeRepository": "https://github.com/canavan-a/super-atlas",
+      "programmingLanguage": ["TypeScript", "Go"],
+      "license": "https://opensource.org/licenses/MIT",
+      "author": { "@id": "https://lunargen.com/#org" }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "super-matrix",
+      "description": "A self-hosted replacement for Cloudflare Tunnels: per-service hostnames, certificates and sign-in, reached through relays that dial out. No open ports at home.",
+      "codeRepository": "https://github.com/canavan-a/super-matrix",
       "programmingLanguage": ["TypeScript", "Go"],
       "license": "https://opensource.org/licenses/MIT",
       "author": { "@id": "https://lunargen.com/#org" }
@@ -732,7 +741,7 @@
           <p>We didn't set out to build a suite of apps. Every project started with a product we relied on and couldn't keep using. All of them are open source, run as a Go server on SQLite that you host yourself, and ship with a NixOS module.</p>
         </div>
       </div>
-      <div class="grid three">
+      <div class="grid two">
         <a class="proj" href="https://github.com/canavan-a/super-chat">
           <div class="head"><img src="/img/apps/super-chat.png" alt="" width="72" height="72"><h3>super-chat</h3></div>
           <p class="problem">There's no practical way to self-host Signal, and Telegram uploads your address book and tells your contacts the moment you join.</p>
@@ -750,6 +759,12 @@
           <p class="problem">Life360 was caught selling its users' locations to data brokers. Where you are, all day, is about the most personal data you have.</p>
           <p>super-atlas shows your friends on a map and does nothing else. It runs on your server, has no ads and no feed, and ghost mode hides you from everyone until you turn it off.</p>
           <div class="meta"><span>TypeScript, Go &middot; MIT</span><span class="go">canavan-a/super-atlas &rarr;</span></div>
+        </a>
+        <a class="proj" href="https://github.com/canavan-a/super-matrix">
+          <div class="head"><img src="/img/apps/super-matrix.png" alt="" width="72" height="72"><h3>super-matrix</h3></div>
+          <p class="problem">Cloudflare Tunnels put a third party in the middle of every request to your home server, and opening ports means exposing your network to the internet.</p>
+          <p>super-matrix gives each of your services its own hostname, certificate and sign-in, on a small server you own. Relays dial out from wherever your services run, so there are no open ports at home and no one else in the path.</p>
+          <div class="meta"><span>TypeScript, Go &middot; MIT</span><span class="go">canavan-a/super-matrix &rarr;</span></div>
         </a>
       </div>
     </div>
