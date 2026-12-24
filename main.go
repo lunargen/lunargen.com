@@ -5,6 +5,7 @@ import (
 	"io/fs"
 	"log"
 	"net/http"
+	"os"
 	"path"
 	"strings"
 )
@@ -29,7 +30,11 @@ func main() {
 	mux := http.NewServeMux()
 	mux.Handle("/", withSEO(fileServer))
 
+	// LUNARGEN_ADDR overrides where it listens (the NixOS module sets it).
 	addr := "localhost:9393"
+	if a := os.Getenv("LUNARGEN_ADDR"); a != "" {
+		addr = a
+	}
 	log.Printf("Lunargen serving on http://%s", addr)
 	if err := http.ListenAndServe(addr, mux); err != nil {
 		log.Fatal(err)
